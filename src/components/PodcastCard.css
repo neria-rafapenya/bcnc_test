@@ -1,0 +1,33 @@
+.podcast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  margin-top: 60px;
+  padding: 70px var(--space-md) var(--space-md);
+  text-align: center;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.podcast-card__image {
+  position: absolute;
+  top: -55px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.podcast-card__title {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.podcast-card__author {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
