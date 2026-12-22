@@ -1,4 +1,4 @@
-import type { Podcast } from '../types/podcast'
+import type { Podcast } from '../domain/Podcast'
 
 export function filterPodcasts(podcasts: Podcast[], query: string): Podcast[] {
   const text = query.trim().toLowerCase()

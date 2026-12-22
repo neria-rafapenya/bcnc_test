@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { Podcast } from '../types/podcast'
+import type { Podcast } from '../../domain/Podcast'
 import './PodcastSidebar.css'
 
 export function PodcastSidebar({ podcast }: { podcast: Podcast }) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { LookupResponse, TopPodcastsResponse } from './dtos'
-import { mapPodcastDetail, mapTopPodcasts } from './mappers'
+import { mapPodcastDetail, mapTopPodcasts } from './itunesMappers'
 
 describe('mappers', () => {
   it('convierte el listado de iTunes al modelo Podcast', () => {
@@ -51,10 +51,9 @@ describe('mappers', () => {
       ],
     }
 
-    const detail = mapPodcastDetail('1', response, 'desc')
+    const detail = mapPodcastDetail('1', response)
 
     expect(detail.podcast.title).toBe('Song Exploder')
-    expect(detail.podcast.description).toBe('desc')
     expect(detail.episodeCount).toBe(250)
     expect(detail.episodes).toHaveLength(1)
     expect(detail.episodes[0].id).toBe('99')

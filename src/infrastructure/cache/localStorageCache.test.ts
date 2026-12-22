@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getCached, setCached, withCache } from './cache'
+import { getCached, setCached, withCache } from './localStorageCache'
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000
 

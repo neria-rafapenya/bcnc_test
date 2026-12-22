@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { Episode } from '../types/podcast'
+import type { Episode } from '../../domain/Podcast'
 import { formatDate, formatDuration } from '../utils/format'
 import './EpisodeList.css'
 

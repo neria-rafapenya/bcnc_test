@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Podcast } from '../types/podcast'
+import type { Podcast } from '../domain/Podcast'
 import { filterPodcasts } from './filterPodcasts'
 
 const podcast = (title: string, author: string): Podcast => ({

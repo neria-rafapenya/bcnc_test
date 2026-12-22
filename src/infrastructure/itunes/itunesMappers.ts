@@ -1,4 +1,4 @@
-import type { Episode, Podcast, PodcastDetail } from '../types/podcast'
+import type { Episode, Podcast, PodcastDetail } from '../../domain/Podcast'
 import type {
   LookupEpisodeResult,
   LookupPodcastResult,
@@ -27,11 +27,7 @@ function mapEpisode(result: LookupEpisodeResult): Episode {
   }
 }
 
-export function mapPodcastDetail(
-  podcastId: string,
-  response: LookupResponse,
-  description: string,
-): PodcastDetail {
+export function mapPodcastDetail(podcastId: string, response: LookupResponse): PodcastDetail {
   const podcast = response.results.find(
     (result): result is LookupPodcastResult => result.wrapperType === 'track',
   )
@@ -45,7 +41,7 @@ export function mapPodcastDetail(
       title: podcast?.collectionName ?? '',
       author: podcast?.artistName ?? '',
       image: podcast?.artworkUrl600 ?? '',
-      description,
+      description: '', // no viene en la respuesta de lookup
     },
     episodeCount: podcast?.trackCount ?? episodes.length,
     episodes: episodes.map(mapEpisode),

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { PodcastCard } from '../components/PodcastCard'
 import { useTopPodcasts } from '../hooks/useTopPodcasts'
-import { filterPodcasts } from '../utils/filterPodcasts'
+import { filterPodcasts } from '../../application/filterPodcasts'
 import './HomePage.css'
 
 export function HomePage() {
