@@ -27,4 +27,12 @@ describe('cache', () => {
     expect(result).toBe('data')
     expect(fetcher).toHaveBeenCalledTimes(1)
   })
+
+  it('no duplica peticiones simultáneas a la misma clave', async () => {
+    const fetcher = vi.fn().mockResolvedValue('data')
+
+    await Promise.all([withCache('key', fetcher), withCache('key', fetcher)])
+
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
 })

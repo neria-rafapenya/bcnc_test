@@ -79,13 +79,14 @@ Lo pide el enunciado: el listado y el detalle de cada podcast se guardan en **lo
 
 - `withCache(key, fetcher)` (`services/cache.ts`) devuelve el dato cacheado si es reciente y, si no, llama al servicio y lo guarda.
 - Claves: `podcasts` y `podcast-{id}`.
-- **Qué se gana:** tras la primera visita, la navegación es prácticamente instantánea y no se hacen peticiones al proxy (que es lento y a veces falla).
+- **Qué se gana:** tras la primera visita, la navegación es prácticamente instantánea y no se repiten peticiones a iTunes.
+- **Peticiones en curso compartidas:** si dos componentes piden el mismo dato a la vez (por ejemplo, con el doble render de `StrictMode` en desarrollo), solo sale una petición.
 - **El detalle de episodio no hace ninguna petición:** reutiliza el detalle del podcast ya cacheado.
 - **La descripción del podcast no viene en la API de lookup:** se toma del listado, que ya está en caché.
 
 ## Decisiones y limitaciones
 
-- **Proxy CORS:** la API de iTunes no envía cabeceras CORS, así que se usa `allorigins.win` como indica el enunciado. Es un servicio externo y a veces falla; en ese caso el error sale por consola, como pide el enunciado (no se pide gestión de errores de cara al usuario).
+- **Proxy CORS:** la API de iTunes no envía cabeceras CORS. El enunciado propone `allorigins.win`, pero en mis pruebas tampoco devolvía la cabecera CORS y la app no cargaba. Por eso las llamadas van a `/itunes/...` y el servidor de Vite las redirige a `itunes.apple.com` (`server.proxy` y `preview.proxy` en `vite.config.ts`), en desarrollo y en producción con `npm run preview`. Así no dependo de un servicio externo. En un despliegue estático haría lo mismo con una regla de rewrite del hosting (por ejemplo, `rewrites` en Vercel).
 - **HTML en descripciones:** se pinta con `dangerouslySetInnerHTML` porque el enunciado pide mostrarlo interpretado. En un producto real lo sanearía antes (por ejemplo con DOMPurify).
 - **Responsive:** el enunciado solo exige Chrome de escritorio, pero la rejilla es fluida y el detalle pasa a una columna en pantallas estrechas.
 - **Sin SSR:** el enunciado pide una SPA con caché en el cliente, así que React y Vite encajan mejor que Next.js.
@@ -96,7 +97,7 @@ Lo pide el enunciado: el listado y el detalle de cada podcast se guardan en **lo
 npm test
 ```
 
-- `services/cache.test.ts`: caducidad a las 24 h y que el servicio solo se llama una vez.
+- `services/cache.test.ts`: caducidad a las 24 h, que el servicio solo se llama una vez y que no se duplican peticiones simultáneas.
 - `services/mappers.test.ts`: traducción de las respuestas de iTunes al modelo.
 - `utils/*.test.ts`: filtrado por título y autor, y formato de duración.
 - `components/PodcastCard.test.tsx`: renderizado y enlace al detalle.

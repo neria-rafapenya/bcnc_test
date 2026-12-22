@@ -3,13 +3,14 @@ import { withCache } from './cache'
 import type { LookupResponse, TopPodcastsResponse } from './dtos'
 import { mapPodcastDetail, mapTopPodcasts } from './mappers'
 
-const PROXY_URL = 'https://api.allorigins.win/raw?url='
-const TOP_PODCASTS_URL = 'https://itunes.apple.com/us/rss/toppodcasts/limit=100/genre=1310/json'
+// '/itunes' lo redirige el proxy de Vite a https://itunes.apple.com (ver vite.config.ts)
+const API_URL = '/itunes'
+const TOP_PODCASTS_URL = `${API_URL}/us/rss/toppodcasts/limit=100/genre=1310/json`
 const lookupUrl = (podcastId: string) =>
-  `https://itunes.apple.com/lookup?id=${podcastId}&media=podcast&entity=podcastEpisode&limit=20`
+  `${API_URL}/lookup?id=${podcastId}&media=podcast&entity=podcastEpisode&limit=20`
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(PROXY_URL + encodeURIComponent(url))
+  const response = await fetch(url)
   if (!response.ok) throw new Error(`Error ${response.status} al pedir ${url}`)
   return (await response.json()) as T
 }

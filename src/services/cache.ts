@@ -28,12 +28,24 @@ export function setCached<T>(key: string, data: T): void {
   }
 }
 
-/** Devuelve el dato cacheado si tiene menos de un día; si no, lo pide y lo guarda. */
-export async function withCache<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
-  const cached = getCached<T>(key)
-  if (cached !== null) return cached
+// Peticiones en curso: si dos componentes piden lo mismo a la vez, solo sale una
+const pending = new Map<string, Promise<unknown>>()
 
-  const data = await fetcher()
-  setCached(key, data)
-  return data
+/** Devuelve el dato cacheado si tiene menos de un día; si no, lo pide y lo guarda. */
+export function withCache<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
+  const cached = getCached<T>(key)
+  if (cached !== null) return Promise.resolve(cached)
+
+  const inFlight = pending.get(key)
+  if (inFlight) return inFlight as Promise<T>
+
+  const request = fetcher()
+    .then((data) => {
+      setCached(key, data)
+      return data
+    })
+    .finally(() => pending.delete(key))
+
+  pending.set(key, request)
+  return request
 }
